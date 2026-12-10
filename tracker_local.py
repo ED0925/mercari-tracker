@@ -5,15 +5,14 @@ import random
 import re
 import sqlite3
 import time
-import webbrowser
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import List, Optional
 
 from mercapi import Mercapi
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 # ==========================================
-# 1. 30 个品牌映射（英文原名 -> 检索关键词列表）
+# 1. 30 个品牌映射
 # ==========================================
 BRANDS: dict[str, list[str]] = {
     "Leilian": ["Leilian", "レリアン"],
@@ -55,7 +54,6 @@ class BuyerEvaluation(BaseModel):
     detected_size: str
     category: str
     flaws: List[str]
-    reason: str
 
 
 class CandidateItem(BaseModel):
@@ -74,7 +72,7 @@ def log(msg: str) -> None:
 
 
 # ==========================================
-# 2. 本地 SQLite 去重存储
+# 2. 本地 SQLite 存储（去重库 + 命中展示库）
 # ==========================================
 def init_db(db_path: str = "mercari_local_seen.db") -> sqlite3.Connection:
     conn = sqlite3.connect(db_path)
@@ -89,6 +87,23 @@ def init_db(db_path: str = "mercari_local_seen.db") -> sqlite3.Connection:
         )
         """
     )
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS matched_items (
+            item_id TEXT PRIMARY KEY,
+            brand TEXT,
+            title TEXT,
+            price INTEGER,
+            size_tier TEXT,
+            detected_size TEXT,
+            category TEXT,
+            flaws TEXT,
+            image_url TEXT,
+            url TEXT,
+            found_at TEXT
+        )
+        """
+    )
     conn.commit()
     return conn
 
@@ -100,17 +115,38 @@ def is_seen(conn: sqlite3.Connection, item_id: str) -> bool:
 
 def mark_seen(conn: sqlite3.Connection, item_id: str, brand: str, title: str, price: int) -> None:
     conn.execute(
+        "INSERT OR IGNORE INTO seen_items (item_id, brand, title, price, first_seen_at) VALUES (?, ?, ?, ?, ?)",
+        (item_id, brand, title, price, datetime.utcnow().isoformat()),
+    )
+    conn.commit()
+
+
+def save_matched(conn: sqlite3.Connection, item: CandidateItem, ev: BuyerEvaluation) -> None:
+    conn.execute(
         """
-        INSERT OR IGNORE INTO seen_items (item_id, brand, title, price, first_seen_at)
-        VALUES (?, ?, ?, ?, ?)
+        INSERT OR REPLACE INTO matched_items
+        (item_id, brand, title, price, size_tier, detected_size, category, flaws, image_url, url, found_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
-        (item_id, brand, title, price, datetime.now().isoformat()),
+        (
+            item.item_id,
+            item.brand,
+            item.title,
+            item.price_jpy,
+            ev.size_tier,
+            ev.detected_size,
+            ev.category,
+            "、".join(ev.flaws),
+            item.image_url or "",
+            item.url,
+            datetime.utcnow().isoformat(),
+        ),
     )
     conn.commit()
 
 
 # ==========================================
-# 3. Mercapi 抓取封装（限定女装分类 + 新着顺 + 在售）
+# 3. Mercapi 抓取封装
 # ==========================================
 def _extract_attr(obj: object, names: List[str], default=None):
     for name in names:
@@ -123,9 +159,6 @@ def _extract_attr(obj: object, names: List[str], default=None):
     return default
 
 
-WOMENS_CATEGORY_IDS = [1]
-
-
 async def _fetch_recent_async(brand: str, keyword: str, limit: int = 12) -> List[CandidateItem]:
     api = Mercapi()
     sort_val = getattr(getattr(api, "Sort", None), "CREATED_TIME", "created_time")
@@ -133,20 +166,12 @@ async def _fetch_recent_async(brand: str, keyword: str, limit: int = 12) -> List
 
     try:
         results = await asyncio.wait_for(
-            api.search(
-                keyword,
-                sort=sort_val,
-                status=status_val,
-                categories=WOMENS_CATEGORY_IDS,
-            ),
+            api.search(keyword, sort=sort_val, status=status_val, categories=[1]),
             timeout=20,
         )
     except TypeError:
         try:
-            results = await asyncio.wait_for(
-                api.search(keyword, sort=sort_val, status=status_val),
-                timeout=20,
-            )
+            results = await asyncio.wait_for(api.search(keyword, sort=sort_val, status=status_val), timeout=20)
         except TypeError:
             results = await asyncio.wait_for(api.search(keyword), timeout=20)
 
@@ -202,13 +227,11 @@ def fetch_recent_items_for_keyword(brand: str, keyword: str, limit: int = 12) ->
 
 
 # ==========================================
-# 4. 精准女装大码过滤规则（仅保留明确 L / LL / 11号+ / 40+ / 身幅≥50cm）
+# 4. 精准女装大码过滤规则
 # ==========================================
 EXCLUDE_NON_APPAREL_OR_MENS = [
-    # 男装线与男装词
     "メンズ", "紳士", "男性用", "mens", "men's", "homme", "オム",
     "キッズ", "子供", "ジュニア", "ベビー",
-    # 配饰/鞋包/内衣/杂物
     "スカーフ", "マフラー", "ストール", "ハンカチ", "ネクタイ", "ベルト", "手袋", "グローブ", "カフス",
     "バッグ", "ショルダー", "トート", "ハンドバッグ", "リュック", "クラッチ", "財布", "お札入れ", "小銭入れ", "ポーチ",
     "イヤリング", "ピアス", "ネックレス", "ブローチ", "指輪", "リング", "バングル", "ブレスレット", "時計", "サングラス", "メガネ",
@@ -237,23 +260,20 @@ def evaluate_item_local_rules(item: CandidateItem) -> BuyerEvaluation:
     full_text = f"{item.title}\n{item.description}"
     lower_text = full_text.lower()
 
-    # 1. 排除男装及非成衣
     has_ladies_tag = "レディース" in full_text or "婦人" in full_text or "ウィメンズ" in full_text
     for kw in EXCLUDE_NON_APPAREL_OR_MENS:
         if kw in lower_text:
             if kw in ("メンズ", "紳士", "男性用", "mens", "men's") and has_ladies_tag:
                 continue
-            return BuyerEvaluation(keep=False, size_tier="REJECT", detected_size="-", category="-", flaws=[], reason=kw)
+            return BuyerEvaluation(keep=False, size_tier="REJECT", detected_size="-", category="-", flaws=[])
 
-    # 2. 必须命中成衣品类
     matched_cat = next((c for c in APPAREL_POSITIVE_KEYWORDS if c in lower_text), None)
     if not matched_cat:
-        return BuyerEvaluation(keep=False, size_tier="REJECT", detected_size="-", category="-", flaws=[], reason="非成衣")
+        return BuyerEvaluation(keep=False, size_tier="REJECT", detected_size="-", category="-", flaws=[])
 
-    # 3. 兼容日文紧贴数字的尺码识别（如 "スポーツ42"、"ジャケット40"、"サイズ42"、"13号"、"LL"）
     has_ll = bool(
         re.search(
-            r"(?<![a-z])(ll|xl|2l|3l|xxl)(?![a-z])|13号|13\+|15号|17号|(?<!\d)(42|44|46)(?!\d)",
+            r"(?<![a-z])(ll|xl|2l|3l|xxl)(?![a-z])|13号|13\+|15号|17号|大きいサイズ|プラスサイズ|(?<!\d)(42|44|46)(?!\d)",
             lower_text,
         )
     )
@@ -270,7 +290,6 @@ def evaluate_item_local_rules(item: CandidateItem) -> BuyerEvaluation:
         )
     )
 
-    # 平铺胸围（身幅）换算
     width_match = re.search(r"身幅[^\d]{0,8}(\d{2}(?:\.\d+)?)", full_text)
     width_val = float(width_match.group(1)) if width_match else 0.0
     if width_val >= 54:
@@ -278,14 +297,12 @@ def evaluate_item_local_rules(item: CandidateItem) -> BuyerEvaluation:
     elif width_val >= 50:
         has_l = True
 
-    # 仅保留明确命中 LL 或 L（含等效日码/欧码/平铺≥50cm）的款式，过滤掉未标码与纯小码
     if not has_ll and not has_l:
-        return BuyerEvaluation(keep=False, size_tier="REJECT", detected_size="-", category=matched_cat, flaws=[], reason="无明确L/LL线索")
+        return BuyerEvaluation(keep=False, size_tier="REJECT", detected_size="-", category=matched_cat, flaws=[])
 
     if has_small and not has_ll and width_val < 50 and "m〜l" not in lower_text and "m~l" not in lower_text:
-        # 防止同时出现 S/M/38 和干扰数字 L
         if re.search(r"(?<![a-z])(xs|ss|s|m)(?![a-z])|[579]号|(?<!\d)(34|36|38)(?!\d)", item.title.lower()):
-            return BuyerEvaluation(keep=False, size_tier="REJECT", detected_size="-", category=matched_cat, flaws=[], reason="标题为小码")
+            return BuyerEvaluation(keep=False, size_tier="REJECT", detected_size="-", category=matched_cat, flaws=[])
 
     found_flaws = [f for f in FLAW_KEYWORDS if f in full_text]
 
@@ -302,158 +319,176 @@ def evaluate_item_local_rules(item: CandidateItem) -> BuyerEvaluation:
         detected_size=size_desc,
         category=matched_cat,
         flaws=found_flaws if found_flaws else ["未见明显瑕疵词"],
-        reason="匹配女装大码成衣",
     )
 
 
 # ==========================================
-# 5. 生成本地可视化 HTML 看板并自动打开浏览器
+# 5. 生成分享型网页看板 index.html（带品牌筛选 + NEW 标记）
 # ==========================================
-def render_html_report(
-    ll_items: list[tuple[CandidateItem, BuyerEvaluation]],
-    l_items: list[tuple[CandidateItem, BuyerEvaluation]],
-    start_ts: str,
-    output_path: str = "/Users/ed/mercari-tracker/report.html",
-) -> str:
-    def render_cards(entries: list[tuple[CandidateItem, BuyerEvaluation]], badge_color: str) -> str:
-        if not entries:
-            return '<p class="empty">本档位暂无新增命中商品。</p>'
+def render_html_from_db(conn: sqlite3.Connection, output_path: str = "index.html") -> None:
+    # 清理超过 10 天的旧展示记录，保持页面轻快
+    cutoff = (datetime.utcnow() - timedelta(days=10)).isoformat()
+    conn.execute("DELETE FROM matched_items WHERE found_at < ?", (cutoff,))
+    conn.commit()
+
+    rows = conn.execute(
+        """
+        SELECT item_id, brand, title, price, size_tier, detected_size, category, flaws, image_url, url, found_at
+        FROM matched_items
+        ORDER BY found_at DESC
+        LIMIT 200
+        """
+    ).fetchall()
+
+    ll_rows = [r for r in rows if r[4] == "LL_OR_ABOVE"]
+    l_rows = [r for r in rows if r[4] != "LL_OR_ABOVE"]
+    all_brands = sorted({r[1] for r in rows})
+    recent_threshold = (datetime.utcnow() - timedelta(hours=3, minutes=30)).isoformat()
+
+    # 用东京时间（JST = UTC+9）显示更新时间，符合日拍习惯
+    jst_now = (datetime.utcnow() + timedelta(hours=9)).strftime("%Y-%m-%d %H:%M JST")
+
+    def build_cards(items_rows: list, badge_color: str) -> str:
+        if not items_rows:
+            return '<p class="empty">暂无符合该档位的在录商品。</p>'
         cards = []
-        for item, ev in entries:
-            flaws_text = "、".join(ev.flaws)
-            has_flaw = flaws_text != "未见明显瑕疵词"
+        for r in items_rows:
+            _, brand, title, price, _, det_size, cat, flaws, img_url, url, found_at = r
+            is_new = found_at >= recent_threshold
+            new_badge = '<span class="badge-new">NEW</span>' if is_new else ""
+            has_flaw = flaws != "未见明显瑕疵词"
             flaw_cls = "flaw-warn" if has_flaw else "flaw-ok"
             img_html = (
-                f'<img src="{html.escape(item.image_url)}" alt="" loading="lazy">'
-                if item.image_url
+                f'<img src="{html.escape(img_url)}" alt="" loading="lazy">'
+                if img_url
                 else '<div class="no-img">无预览图</div>'
             )
             cards.append(
                 f"""
-                <a class="card" href="{html.escape(item.url)}" target="_blank" rel="noopener">
-                  <div class="thumb">{img_html}</div>
+                <a class="card" data-brand="{html.escape(brand)}" href="{html.escape(url)}" target="_blank" rel="noopener">
+                  <div class="thumb">{new_badge}{img_html}</div>
                   <div class="meta">
                     <div class="top-row">
-                      <span class="brand">{html.escape(item.brand)}</span>
-                      <span class="price">¥{item.price_jpy:,}</span>
+                      <span class="brand">{html.escape(brand)}</span>
+                      <span class="price">¥{price:,}</span>
                     </div>
-                    <div class="title">{html.escape(item.title)}</div>
+                    <div class="title">{html.escape(title)}</div>
                     <div class="tags">
-                      <span class="tag" style="background:{badge_color}">{html.escape(ev.detected_size)}</span>
-                      <span class="tag tag-cat">{html.escape(ev.category)}</span>
+                      <span class="tag" style="background:{badge_color}">{html.escape(det_size)}</span>
+                      <span class="tag tag-cat">{html.escape(cat)}</span>
                     </div>
-                    <div class="flaw {flaw_cls}">瑕疵：{html.escape(flaws_text)}</div>
+                    <div class="flaw {flaw_cls}">瑕疵：{html.escape(flaws)}</div>
                   </div>
                 </a>
                 """
             )
         return '<div class="grid">' + "\n".join(cards) + "</div>"
 
+    brand_options = "\n".join(
+        f'<option value="{html.escape(b)}">{html.escape(b)}</option>' for b in all_brands
+    )
+
     page = f"""<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>Mercari 女装大码巡检看板 - {html.escape(start_ts)}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercari 女装大码巡检看板（每 3 小时自动更新）</title>
 <style>
-  body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f6f7f9; color: #1f2328; margin: 0; padding: 24px; }}
-  h1 {{ font-size: 22px; margin: 0 0 6px; }}
-  .sub {{ color: #57606a; font-size: 13px; margin-bottom: 24px; }}
-  h2 {{ font-size: 17px; margin: 28px 0 12px; border-left: 4px solid #d97706; padding-left: 10px; }}
+  body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f6f7f9; color: #1f2328; margin: 0; padding: 20px; }}
+  .header {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }}
+  h1 {{ font-size: 21px; margin: 0 0 4px; }}
+  .sub {{ color: #57606a; font-size: 13px; }}
+  select {{ padding: 8px 12px; border-radius: 8px; border: 1px solid #d0d7de; font-size: 14px; background: #fff; }}
+  h2 {{ font-size: 16px; margin: 24px 0 12px; border-left: 4px solid #d97706; padding-left: 10px; }}
   h2.l-sec {{ border-left-color: #2563eb; }}
-  .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }}
-  .card {{ display: flex; flex-direction: column; background: #fff; border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 1px 4px rgba(0,0,0,.08); transition: transform .15s; }}
+  .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }}
+  .card {{ position: relative; display: flex; flex-direction: column; background: #fff; border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 1px 4px rgba(0,0,0,.08); transition: transform .15s; }}
   .card:hover {{ transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.12); }}
-  .thumb {{ width: 100%; aspect-ratio: 1 / 1; background: #eee; overflow: hidden; display: flex; align-items: center; justify-content: center; }}
+  .thumb {{ position: relative; width: 100%; aspect-ratio: 1 / 1; background: #eee; overflow: hidden; display: flex; align-items: center; justify-content: center; }}
   .thumb img {{ width: 100%; height: 100%; object-fit: cover; }}
+  .badge-new {{ position: absolute; top: 8px; left: 8px; background: #ef4444; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; z-index: 2; }}
   .no-img {{ color: #8c959f; font-size: 13px; }}
-  .meta {{ padding: 12px; display: flex; flex-direction: column; gap: 6px; }}
+  .meta {{ padding: 11px; display: flex; flex-direction: column; gap: 6px; }}
   .top-row {{ display: flex; justify-content: space-between; align-items: center; }}
   .brand {{ font-weight: 700; font-size: 13px; color: #111; }}
   .price {{ font-weight: 700; font-size: 15px; color: #dc2626; }}
   .title {{ font-size: 13px; line-height: 1.4; height: 2.8em; overflow: hidden; color: #333; }}
-  .tags {{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }}
-  .tag {{ font-size: 11px; color: #fff; padding: 2px 7px; border-radius: 4px; font-weight: 600; }}
+  .tags {{ display: flex; flex-wrap: wrap; gap: 5px; }}
+  .tag {{ font-size: 11px; color: #fff; padding: 2px 6px; border-radius: 4px; font-weight: 600; }}
   .tag-cat {{ background: #6b7280; }}
-  .flaw {{ font-size: 12px; margin-top: 2px; }}
+  .flaw {{ font-size: 12px; }}
   .flaw-warn {{ color: #b45309; font-weight: 600; }}
   .flaw-ok {{ color: #15803d; }}
   .empty {{ color: #6e7781; font-size: 14px; }}
 </style>
 </head>
 <body>
-  <h1>Mercari 女装成衣大码巡检看板</h1>
-  <div class="sub">扫描时间：{html.escape(start_ts)} ｜ 优先 LL 档：{len(ll_items)} 件 ｜ 合格 L 档：{len(l_items)} 件（点击任意卡片直接跳转煤炉商品页）</div>
+  <div class="header">
+    <div>
+      <h1>Mercari 女装成衣大码巡检看板</h1>
+      <div class="sub">最后更新：{html.escape(jst_now)}（每 3 小时自动刷新）｜ 优先 LL：{len(ll_rows)} 件 ｜ 合格 L：{len(l_rows)} 件</div>
+    </div>
+    <div>
+      <select id="brandFilter" onchange="filterBrand(this.value)">
+        <option value="ALL">全部品牌 ({len(rows)})</option>
+        {brand_options}
+      </select>
+    </div>
+  </div>
+
   <h2>⭐ 优先关注（LL / 13号 / 42欧码及以上 / 身幅 ≥ 54cm）</h2>
-  {render_cards(ll_items, "#d97706")}
+  {build_cards(ll_rows, "#d97706")}
+
   <h2 class="l-sec">✅ 符合要求（L / 11号 / 40欧码 / 身幅 ≥ 50cm）</h2>
-  {render_cards(l_items, "#2563eb")}
+  {build_cards(l_rows, "#2563eb")}
+
+<script>
+function filterBrand(b) {{
+  document.querySelectorAll('.card').forEach(el => {{
+    el.style.display = (b === 'ALL' || el.dataset.brand === b) ? 'flex' : 'none';
+  }});
+}}
+</script>
 </body>
 </html>"""
 
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(page)
-    return output_path
 
 
 # ==========================================
-# 6. 单轮监控与每 3 小时调度
+# 6. 单轮运行入口
 # ==========================================
-def run_once(
-    conn: sqlite3.Connection,
-    brands_map: dict[str, list[str]] = BRANDS,
-    limit_per_kw: int = 12,
-) -> None:
-    start_ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    ll_items: list[tuple[CandidateItem, BuyerEvaluation]] = []
-    l_items: list[tuple[CandidateItem, BuyerEvaluation]] = []
+def run_once(db_path: str = "mercari_local_seen.db", html_path: str = "index.html") -> None:
+    conn = init_db(db_path)
+    total_brands = len(BRANDS)
+    new_matches = 0
 
-    total_brands = len(brands_map)
-    for idx, (brand, keywords) in enumerate(brands_map.items(), start=1):
-        log(f"[{idx}/{total_brands}] 正在扫描女装品牌: {brand}")
+    for idx, (brand, keywords) in enumerate(BRANDS.items(), start=1):
+        log(f"[{idx}/{total_brands}] 正在扫描: {brand}")
         for kw in keywords:
             try:
-                items = fetch_recent_items_for_keyword(brand=brand, keyword=kw, limit=limit_per_kw)
+                items = fetch_recent_items_for_keyword(brand=brand, keyword=kw, limit=12)
             except Exception as exc:
                 log(f"  [{brand} | {kw}] 抓取失败: {exc}")
                 continue
 
-            new_count = 0
             for item in items:
                 if is_seen(conn, item.item_id):
                     continue
-                new_count += 1
                 mark_seen(conn, item.item_id, brand, item.title, item.price_jpy)
 
                 ev = evaluate_item_local_rules(item)
                 if ev.keep:
-                    if ev.size_tier == "LL_OR_ABOVE":
-                        ll_items.append((item, ev))
-                    else:
-                        l_items.append((item, ev))
+                    save_matched(conn, item, ev)
+                    new_matches += 1
 
-            log(f"  [{brand} | {kw}] 抓到 {len(items)} 条，新增 {new_count} 条")
-            time.sleep(random.uniform(0.8, 1.8))
+            time.sleep(random.uniform(0.8, 1.6))
 
-    html_path = render_html_report(ll_items, l_items, start_ts)
-    log(f"\n✅ 巡检完成！LL档 {len(ll_items)} 件，L档 {len(l_items)} 件。")
-    log(f"📄 已生成可视化看板：{html_path}\n")
-    webbrowser.open(f"file://{html_path}")
-
-
-def main(run_continuous: bool = False) -> None:
-    conn = init_db("mercari_local_seen.db")
-
-    if not run_continuous:
-        run_once(conn)
-        return
-
-    interval_seconds = 3 * 60 * 60  # 每 3 小时
-    while True:
-        run_once(conn)
-        log(f"本轮完成，休眠 3 小时后再次执行... 当前时间：{datetime.now().strftime('%H:%M:%S')}")
-        time.sleep(interval_seconds)
+    render_html_from_db(conn, output_path=html_path)
+    log(f"✅ 本轮完成，新增命中 {new_matches} 件，已更新 {html_path}")
 
 
 if __name__ == "__main__":
-    main(run_continuous=False)
+    run_once()
