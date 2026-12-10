@@ -334,7 +334,7 @@ def render_html_from_db(conn: sqlite3.Connection, output_path: str = "index.html
         SELECT item_id, brand, title, price, size_tier, detected_size, category, flaws, image_url, url, found_at
         FROM matched_items
         ORDER BY found_at DESC
-        LIMIT 200
+        LIMIT 500
         """
     ).fetchall()
 
