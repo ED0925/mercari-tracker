@@ -1,0 +1,1924 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercari 女装大码巡检看板（每 3 小时自动更新）</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f6f7f9; color: #1f2328; margin: 0; padding: 20px; }
+  .header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+  h1 { font-size: 21px; margin: 0 0 4px; }
+  .sub { color: #57606a; font-size: 13px; }
+  select { padding: 8px 12px; border-radius: 8px; border: 1px solid #d0d7de; font-size: 14px; background: #fff; }
+  h2 { font-size: 16px; margin: 24px 0 12px; border-left: 4px solid #d97706; padding-left: 10px; }
+  h2.l-sec { border-left-color: #2563eb; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .card { position: relative; display: flex; flex-direction: column; background: #fff; border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 1px 4px rgba(0,0,0,.08); transition: transform .15s; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+  .thumb { position: relative; width: 100%; aspect-ratio: 1 / 1; background: #eee; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .badge-new { position: absolute; top: 8px; left: 8px; background: #ef4444; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; z-index: 2; }
+  .no-img { color: #8c959f; font-size: 13px; }
+  .meta { padding: 11px; display: flex; flex-direction: column; gap: 6px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; }
+  .brand { font-weight: 700; font-size: 13px; color: #111; }
+  .price { font-weight: 700; font-size: 15px; color: #dc2626; }
+  .title { font-size: 13px; line-height: 1.4; height: 2.8em; overflow: hidden; color: #333; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag { font-size: 11px; color: #fff; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+  .tag-cat { background: #6b7280; }
+  .flaw { font-size: 12px; }
+  .flaw-warn { color: #b45309; font-weight: 600; }
+  .flaw-ok { color: #15803d; }
+  .empty { color: #6e7781; font-size: 14px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>Mercari 女装成衣大码巡检看板</h1>
+      <div class="sub">最后更新：2026-12-11 07:44 JST（每 3 小时自动刷新）｜ 优先 LL：66 件 ｜ 合格 L：42 件</div>
+    </div>
+    <div>
+      <select id="brandFilter" onchange="filterBrand(this.value)">
+        <option value="ALL">全部品牌 (108)</option>
+        <option value="Aquascutum">Aquascutum</option>
+<option value="Christian Dior">Christian Dior</option>
+<option value="Christian Lacroix">Christian Lacroix</option>
+<option value="Courrèges">Courrèges</option>
+<option value="Céline">Céline</option>
+<option value="Emanuel Ungaro">Emanuel Ungaro</option>
+<option value="FOXEY">FOXEY</option>
+<option value="Fendi">Fendi</option>
+<option value="Giorgio Armani">Giorgio Armani</option>
+<option value="Givenchy">Givenchy</option>
+<option value="Guy Laroche">Guy Laroche</option>
+<option value="JUN ASHIDA">JUN ASHIDA</option>
+<option value="Jean Patou">Jean Patou</option>
+<option value="Jean Paul Gaultier">Jean Paul Gaultier</option>
+<option value="Jean-Louis Scherrer">Jean-Louis Scherrer</option>
+<option value="Leilian">Leilian</option>
+<option value="Leonard Paris">Leonard Paris</option>
+<option value="Loro Piana">Loro Piana</option>
+<option value="Louis Féraud">Louis Féraud</option>
+<option value="Max Mara">Max Mara</option>
+<option value="Mila Schön">Mila Schön</option>
+<option value="Nina Ricci">Nina Ricci</option>
+<option value="Pierre Balmain">Pierre Balmain</option>
+<option value="Pierre Cardin">Pierre Cardin</option>
+<option value="Thierry Mugler">Thierry Mugler</option>
+<option value="Valentino Garavani">Valentino Garavani</option>
+<option value="Yves Saint Laurent">Yves Saint Laurent</option>
+      </select>
+    </div>
+  </div>
+
+  <h2>⭐ 优先关注（LL / 13号 / 42欧码及以上 / 身幅 ≥ 54cm）</h2>
+  <div class="grid">
+                <a class="card" data-brand="Mila Schön" href="https://jp.mercari.com/item/m68103736314" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m68103736314_1.jpg?1796470290" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Mila Schön</span>
+                      <span class="price">¥4,980</span>
+                    </div>
+                    <div class="title">極美品✨mila schon リネン 刺繍袖 ブラウス 麻100% 白 L</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 66cm）</span>
+                      <span class="tag tag-cat">ブラウス</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：シミ、汚れ、匂い</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Jean Patou" href="https://jp.mercari.com/item/m49335648723" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m49335648723_1.jpg?1794449770" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Jean Patou</span>
+                      <span class="price">¥53,500</span>
+                    </div>
+                    <div class="title">【値下げ交渉可！未使用】PATOU/パトゥ　ニット セーター　カシミヤ混　ロゴ</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 53cm）</span>
+                      <span class="tag tag-cat">ニット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：シミ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Thierry Mugler" href="https://jp.mercari.com/item/m50539156370" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m50539156370_1.jpg?1796647254" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Thierry Mugler</span>
+                      <span class="price">¥88,000</span>
+                    </div>
+                    <div class="title">MUGLER 11AW-12AW 3連襟 ショートコート 48 クロップドコート</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 59cm）</span>
+                      <span class="tag tag-cat">コート</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Pierre Cardin" href="https://jp.mercari.com/item/m12804025027" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m12804025027_1.jpg?1796196438" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Pierre Cardin</span>
+                      <span class="price">¥2,790</span>
+                    </div>
+                    <div class="title">【ピエールカンダン】ショールカラーニットカーディガン　毛混　日本製　グレー/42</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 50cm）</span>
+                      <span class="tag tag-cat">ニット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Loro Piana" href="https://jp.mercari.com/item/m41625996821" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m41625996821_1.jpg?1795689896" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Loro Piana</span>
+                      <span class="price">¥5,805</span>
+                    </div>
+                    <div class="title">テーラードジャケット ロロピアーナ Super130s チェック 灰系 YA4</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 46cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Loro Piana" href="https://jp.mercari.com/item/m90559825525" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m90559825525_1.jpg?1795524459" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Loro Piana</span>
+                      <span class="price">¥28,000</span>
+                    </div>
+                    <div class="title">最高級 PEONY ロロピアーナ生地 カシミヤ100% ロングコート 黒</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 55cm）</span>
+                      <span class="tag tag-cat">コート</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：シミ、汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Loro Piana" href="https://jp.mercari.com/item/m68538550136" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m68538550136_1.jpg?1795440363" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Loro Piana</span>
+                      <span class="price">¥4,200</span>
+                    </div>
+                    <div class="title">美品◆GINZA Global Style×ロロピアーナ テーラードジャケット</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 54cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Loro Piana" href="https://jp.mercari.com/item/m20092528088" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m20092528088_1.jpg?1796901721" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Loro Piana</span>
+                      <span class="price">¥15,100</span>
+                    </div>
+                    <div class="title">ロロピアーナコットンチノパン サイズ46</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+ 相当</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Loro Piana" href="https://jp.mercari.com/item/m79190337004" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m79190337004_1.jpg?1796454264" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Loro Piana</span>
+                      <span class="price">¥5,390</span>
+                    </div>
+                    <div class="title">極上素材Loro Piana　テーラードジャケット 44 ダークブラウン 日本製</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 47cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：シミ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Loro Piana" href="https://jp.mercari.com/item/m59702122805" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m59702122805_1.jpg?1796522464" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Loro Piana</span>
+                      <span class="price">¥18,000</span>
+                    </div>
+                    <div class="title">良品 本家ロロピアーナ ストレッチ テーラードジャケット 44 紺</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 50cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ、破れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Loro Piana" href="https://jp.mercari.com/item/m82946698537" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m82946698537_1.jpg?1796910789" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Loro Piana</span>
+                      <span class="price">¥30,000</span>
+                    </div>
+                    <div class="title">ロロピアーナ Loro Piana 生地 ウール100%ロング バルマカンコート</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 59cm）</span>
+                      <span class="tag tag-cat">コート</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ、虫食い</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Max Mara" href="https://jp.mercari.com/item/m31525261421" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m31525261421_1.jpg?1795079954" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Max Mara</span>
+                      <span class="price">¥10,700</span>
+                    </div>
+                    <div class="title">最高級白タグ マックスマーラ ダウンコート ブラック 40サイズ フード付き</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 52cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ、破れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Max Mara" href="https://jp.mercari.com/item/m89863496615" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m89863496615_1.jpg?1796514304" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Max Mara</span>
+                      <span class="price">¥10,000</span>
+                    </div>
+                    <div class="title">マックスマーラ　ペニーブラック　スタンドカラー　ダブルジップウールコート　40</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 46cm）</span>
+                      <span class="tag tag-cat">コート</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ、破れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Max Mara" href="https://jp.mercari.com/item/m74384274728" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m74384274728_1.jpg?1796733291" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Max Mara</span>
+                      <span class="price">¥5,400</span>
+                    </div>
+                    <div class="title">MaxMara ベージュジャケット</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 42cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Max Mara" href="https://jp.mercari.com/item/m89983178863" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m89983178863_1.jpg?1794731355" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Max Mara</span>
+                      <span class="price">¥5,000</span>
+                    </div>
+                    <div class="title">大きいサイズ/マックスマーラ テーラードジャケット マリナリナルディ ネイビー</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 55cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Giorgio Armani" href="https://jp.mercari.com/item/m81491803421" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m81491803421_1.jpg?1796078979" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Giorgio Armani</span>
+                      <span class="price">¥5,680</span>
+                    </div>
+                    <div class="title">ジョルジオ アルマーニ テーラードジャケット 44 SUPER150&#x27;S ウール</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 52cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：色褪せ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Giorgio Armani" href="https://jp.mercari.com/item/m76635069617" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m76635069617_1.jpg?1796823793" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Giorgio Armani</span>
+                      <span class="price">¥32,000</span>
+                    </div>
+                    <div class="title">EMPORIO ARMANI ダウンジャケット フード付き ブラック 46</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 60cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Giorgio Armani" href="https://jp.mercari.com/item/m93533604981" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m93533604981_1.jpg?1796906146" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Giorgio Armani</span>
+                      <span class="price">¥3,500</span>
+                    </div>
+                    <div class="title">EA7 EMPORIO ARMANI ジップアップパーカー ブラック　Ｍ</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 44cm）</span>
+                      <span class="tag tag-cat">パーカー</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Giorgio Armani" href="https://jp.mercari.com/item/m41595125278" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m41595125278_1.jpg?1793363405" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Giorgio Armani</span>
+                      <span class="price">¥14,000</span>
+                    </div>
+                    <div class="title">90s GIORGIO ARMANI ウールテーラードジャケット 名作 初期</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 55.5cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Giorgio Armani" href="https://jp.mercari.com/item/m91188692101" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m91188692101_1.jpg?1793535899" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Giorgio Armani</span>
+                      <span class="price">¥79,500</span>
+                    </div>
+                    <div class="title">【新品同様】GIORGIO ARMANI ブルゾン 定価58万円 新宿伊勢丹</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 58cm）</span>
+                      <span class="tag tag-cat">ブルゾン</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Giorgio Armani" href="https://jp.mercari.com/item/m16231822327" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m16231822327_1.jpg?1796882952" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Giorgio Armani</span>
+                      <span class="price">¥10,000</span>
+                    </div>
+                    <div class="title">▪️GIORGIO ARMANI LE COLLEZIONI ジップジャケット</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 99cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：色褪せ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Giorgio Armani" href="https://jp.mercari.com/item/m64264513636" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m64264513636_1.jpg?1796910308" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Giorgio Armani</span>
+                      <span class="price">¥15,900</span>
+                    </div>
+                    <div class="title">70s〜80s Giorgio Armani Tailored Jacket</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 54cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Giorgio Armani" href="https://jp.mercari.com/item/m27093963045" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m27093963045_1.jpg?1796739192" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Giorgio Armani</span>
+                      <span class="price">¥36,500</span>
+                    </div>
+                    <div class="title">新品未使用正規品 ■GIORGIO ARMANI　【ジョルジオ・アルマーニ】</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 64cm）</span>
+                      <span class="tag tag-cat">シャツ</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Valentino Garavani" href="https://jp.mercari.com/item/m80205010758" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m80205010758_1.jpg?1796870030" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Valentino Garavani</span>
+                      <span class="price">¥26,500</span>
+                    </div>
+                    <div class="title">valentino garavani Miss V ロングコート 42</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 50cm）</span>
+                      <span class="tag tag-cat">コート</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Valentino Garavani" href="https://jp.mercari.com/item/m80379255897" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m80379255897_1.jpg?1796548306" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Valentino Garavani</span>
+                      <span class="price">¥7,000</span>
+                    </div>
+                    <div class="title">VALENTINO Vネックニット グレー</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 49cm）</span>
+                      <span class="tag tag-cat">ニット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Courrèges" href="https://jp.mercari.com/item/m36613906281" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m36613906281_1.jpg?1796785043" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Courrèges</span>
+                      <span class="price">¥4,380</span>
+                    </div>
+                    <div class="title">courreges クレージュ ベロア トラックジャケット ロゴ ジャージ 黒</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 46.5cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Jean-Louis Scherrer" href="https://jp.mercari.com/item/m28313382744" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m28313382744_1.jpg?1796736815" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Jean-Louis Scherrer</span>
+                      <span class="price">¥15,000</span>
+                    </div>
+                    <div class="title">美品 JEAN-LOUIS SCHRRERダウンジャケット LLサイズ ブラウン</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 57cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Jean-Louis Scherrer" href="https://jp.mercari.com/item/2JWkgsCAFVQ4ZXN66SWaDb" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://assets.mercari-shops-static.com/-/small/plain/2JWkgphqeWNfMX8pfXeUE8.jpg@webp" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Jean-Louis Scherrer</span>
+                      <span class="price">¥4,500</span>
+                    </div>
+                    <div class="title">JEAN-LOUIS SCHERRER ジャン ルイ シェレル ダウンコート ブルーフォックス グレー レディース LL LF005-08-0914①</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+ 相当</span>
+                      <span class="tag tag-cat">コート</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Jean-Louis Scherrer" href="https://jp.mercari.com/item/m56978768721" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m56978768721_1.jpg?1793519199" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Jean-Louis Scherrer</span>
+                      <span class="price">¥2,200</span>
+                    </div>
+                    <div class="title">Prima Scherer ベロア ロングワンピース ノースリーブ ブラック</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 44cm）</span>
+                      <span class="tag tag-cat">ワンピース</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Jean-Louis Scherrer" href="https://jp.mercari.com/item/m71300709873" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m71300709873_1.jpg?1790743354" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Jean-Louis Scherrer</span>
+                      <span class="price">¥2,400</span>
+                    </div>
+                    <div class="title">【プリマシェレル】新品♡ツイード♡ドッキングワンピース</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 42cm）</span>
+                      <span class="tag tag-cat">ワンピース</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Jean-Louis Scherrer" href="https://jp.mercari.com/item/m24979873462" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m24979873462_1.jpg?1795442703" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Jean-Louis Scherrer</span>
+                      <span class="price">¥1,000</span>
+                    </div>
+                    <div class="title">Jean-Louis SCHERRE スーツ ジャケット ロロピアーナ</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 54cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：シミ、汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Jean-Louis Scherrer" href="https://jp.mercari.com/item/m12022154907" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m12022154907_1.jpg?1733319320" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Jean-Louis Scherrer</span>
+                      <span class="price">¥7,600</span>
+                    </div>
+                    <div class="title">美品 ジャンルイシェレル JEAN-LOUIS SCHERRER ジャケット40</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 48cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Jean-Louis Scherrer" href="https://jp.mercari.com/item/m66275543404" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m66275543404_1.jpg?1796521164" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Jean-Louis Scherrer</span>
+                      <span class="price">¥6,500</span>
+                    </div>
+                    <div class="title">東京イギン 9号 美品 SCHERRER PARIS ブラックフォーマル</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 43cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Jean-Louis Scherrer" href="https://jp.mercari.com/item/m86110481300" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m86110481300_1.jpg?1793928014" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Jean-Louis Scherrer</span>
+                      <span class="price">¥9,900</span>
+                    </div>
+                    <div class="title">✅極美品 JEAN-LOUIS SCHERRER 羊革 フード付き レザーコート</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 46cm）</span>
+                      <span class="tag tag-cat">コート</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Jean-Louis Scherrer" href="https://jp.mercari.com/item/m55883679771" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m55883679771_1.jpg?1796648498" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Jean-Louis Scherrer</span>
+                      <span class="price">¥15,000</span>
+                    </div>
+                    <div class="title">ジャンルイシュレル　フード付きラムレザー　LL</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 52.5cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Pierre Balmain" href="https://jp.mercari.com/item/m86155861551" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m86155861551_1.jpg?1796346148" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Pierre Balmain</span>
+                      <span class="price">¥35,000</span>
+                    </div>
+                    <div class="title">pierre balmain paris イタリア製 レザージャケット</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 62cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Pierre Balmain" href="https://jp.mercari.com/item/m23412878565" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m23412878565_1.jpg?1796021834" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Pierre Balmain</span>
+                      <span class="price">¥120,000</span>
+                    </div>
+                    <div class="title">BALMAN バルマン ボンバー ジャケット ブルゾン</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 53cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Christian Lacroix" href="https://jp.mercari.com/item/m34745534445" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m34745534445_1.jpg?1794824046" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Christian Lacroix</span>
+                      <span class="price">¥15,000</span>
+                    </div>
+                    <div class="title">希少☆Christian Lacroix 総柄 シルク10% 長袖ブラウス 40</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 46cm）</span>
+                      <span class="tag tag-cat">ブラウス</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：穴</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Christian Lacroix" href="https://jp.mercari.com/item/m37556454780" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m37556454780_1.jpg?1796445337" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Christian Lacroix</span>
+                      <span class="price">¥5,200</span>
+                    </div>
+                    <div class="title">【美品・希少コラボ】デシグアル×クリスチャンラクロワ ニットカーディガン M</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 46cm）</span>
+                      <span class="tag tag-cat">ニット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ、毛玉、ほつれ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Yves Saint Laurent" href="https://jp.mercari.com/item/m26589516192" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m26589516192_1.jpg?1796890439" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Yves Saint Laurent</span>
+                      <span class="price">¥80,000</span>
+                    </div>
+                    <div class="title">SAINT LAURENT PARIS ピーコート ブラック</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 50cm）</span>
+                      <span class="tag tag-cat">コート</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Louis Féraud" href="https://jp.mercari.com/item/m45550637859" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m45550637859_1.jpg?1790666106" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Louis Féraud</span>
+                      <span class="price">¥3,199</span>
+                    </div>
+                    <div class="title">ルイフェロー　ステインカラーコート　アンゴラ混　ロングコート　ウール100% 9</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 55cm）</span>
+                      <span class="tag tag-cat">コート</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Louis Féraud" href="https://jp.mercari.com/item/m43944248553" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m43944248553_1.jpg?1796820947" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Louis Féraud</span>
+                      <span class="price">¥2,980</span>
+                    </div>
+                    <div class="title">FERAUD PARIS ルイフェローウール100% 総柄 幾何学ニットセーター</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 44cm）</span>
+                      <span class="tag tag-cat">ニット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：シミ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Leonard Paris" href="https://jp.mercari.com/item/m71714431554" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m71714431554_1.jpg?1796795754" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Leonard Paris</span>
+                      <span class="price">¥9,000</span>
+                    </div>
+                    <div class="title">レオナールスポーツ42中綿コート</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+ 相当</span>
+                      <span class="tag tag-cat">コート</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Leonard Paris" href="https://jp.mercari.com/item/m32319663506" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m32319663506_1.jpg?1796900582" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Leonard Paris</span>
+                      <span class="price">¥2,580</span>
+                    </div>
+                    <div class="title">LEONARD レオナール 訳あり 赤系 グラデーション サイズLL</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+ 相当</span>
+                      <span class="tag tag-cat">カットソー</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：シミ、汚れ、穴</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Leonard Paris" href="https://jp.mercari.com/item/m21859722655" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m21859722655_1.jpg?1796905502" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Leonard Paris</span>
+                      <span class="price">¥6,480</span>
+                    </div>
+                    <div class="title">LEONARD レオナール 長袖カットソー 花柄 ストレッチ 紫 40</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 46cm）</span>
+                      <span class="tag tag-cat">カットソー</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：シミ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Leonard Paris" href="https://jp.mercari.com/item/m79184880938" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m79184880938_1.jpg?1796824008" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Leonard Paris</span>
+                      <span class="price">¥30,000</span>
+                    </div>
+                    <div class="title">お買い得！LEONARD FASHION カーディガン 花柄刺繍 ブラック　42</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 50cm）</span>
+                      <span class="tag tag-cat">カーディガン</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Leonard Paris" href="https://jp.mercari.com/item/m10108378781" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m10108378781_1.jpg?1796364690" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Leonard Paris</span>
+                      <span class="price">¥5,300</span>
+                    </div>
+                    <div class="title">LEONARDファッションタートルネック長袖ニット　クリーム色</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 45cm）</span>
+                      <span class="tag tag-cat">ニット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：シミ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Leonard Paris" href="https://jp.mercari.com/item/m80937663303" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m80937663303_1.jpg?1796862954" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Leonard Paris</span>
+                      <span class="price">¥3,900</span>
+                    </div>
+                    <div class="title">LEONARD FASHION 半袖カットソー 綿100% M ヴィンテージ</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 46cm）</span>
+                      <span class="tag tag-cat">シャツ</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：シミ、汚れ、破れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Givenchy" href="https://jp.mercari.com/item/m90436798903" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m90436798903_1.jpg?1795792523" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Givenchy</span>
+                      <span class="price">¥35,000</span>
+                    </div>
+                    <div class="title">GIVENCHY スターパッチ クルーネックスウェット リカルドティッシ期</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 54cm）</span>
+                      <span class="tag tag-cat">シャツ</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ、ほつれ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Aquascutum" href="https://jp.mercari.com/item/m62089834294" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m62089834294_1.jpg?1791959205" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Aquascutum</span>
+                      <span class="price">¥7,000</span>
+                    </div>
+                    <div class="title">値下げ　Aquascutum aqua5 ステンカラーコート</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 56cm）</span>
+                      <span class="tag tag-cat">コート</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：シミ、ほつれ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Aquascutum" href="https://jp.mercari.com/item/m96707973314" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m96707973314_1.jpg?1795254394" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Aquascutum</span>
+                      <span class="price">¥11,000</span>
+                    </div>
+                    <div class="title">Aquascutum ステンカラーコート イングランド製</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 55cm）</span>
+                      <span class="tag tag-cat">コート</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Céline" href="https://jp.mercari.com/item/m34759164299" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m34759164299_1.jpg?1796913429" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Céline</span>
+                      <span class="price">¥25,000</span>
+                    </div>
+                    <div class="title">CELINE セリーヌ フレアデニム 25</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+ 相当</span>
+                      <span class="tag tag-cat">デニム</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Christian Dior" href="https://jp.mercari.com/item/m25852676998" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m25852676998_1.jpg?1796784968" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Christian Dior</span>
+                      <span class="price">¥7,398</span>
+                    </div>
+                    <div class="title">Christian Dior チェックシャツ</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 61cm）</span>
+                      <span class="tag tag-cat">シャツ</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Emanuel Ungaro" href="https://jp.mercari.com/item/m29338347306" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m29338347306_1.jpg?1796842734" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Emanuel Ungaro</span>
+                      <span class="price">¥3,000</span>
+                    </div>
+                    <div class="title">ウンガロ　厚手ロングカーディガン</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 60cm）</span>
+                      <span class="tag tag-cat">カーディガン</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="JUN ASHIDA" href="https://jp.mercari.com/item/m66316997442" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m66316997442_1.jpg?1795565280" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">JUN ASHIDA</span>
+                      <span class="price">¥5,380</span>
+                    </div>
+                    <div class="title">【シルク100%】jun ashida ジュンアシダ フリルブラウス 肩パッド</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 51cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="JUN ASHIDA" href="https://jp.mercari.com/item/m45058075115" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m45058075115_1.jpg?1796883993" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">JUN ASHIDA</span>
+                      <span class="price">¥5,000</span>
+                    </div>
+                    <div class="title">jun ashida ノーカラージャケット ツイード　ジャケット</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+ 相当</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：シミ、汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="JUN ASHIDA" href="https://jp.mercari.com/item/m44660046083" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m44660046083_1.jpg?1795612972" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">JUN ASHIDA</span>
+                      <span class="price">¥2,300</span>
+                    </div>
+                    <div class="title">美品 ジュンアシダ jun ashida ピンタック ワンピース 黒 フォーマル</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 41cm）</span>
+                      <span class="tag tag-cat">ワンピース</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ、ほつれ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="JUN ASHIDA" href="https://jp.mercari.com/item/m43710156409" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m43710156409_1.jpg?1794983159" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">JUN ASHIDA</span>
+                      <span class="price">¥2,480</span>
+                    </div>
+                    <div class="title">✿jun ashidaジュンアシダ WOOL100% ジャケット 美品✿</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 48cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="FOXEY" href="https://jp.mercari.com/item/m88682438889" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m88682438889_1.jpg?1794710803" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">FOXEY</span>
+                      <span class="price">¥2,200</span>
+                    </div>
+                    <div class="title">FOXEY NEW YORK フォクシーニューヨークフロントリボン　トップス</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 44cm）</span>
+                      <span class="tag tag-cat">トップス</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="FOXEY" href="https://jp.mercari.com/item/m98893217480" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m98893217480_1.jpg?1796777864" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">FOXEY</span>
+                      <span class="price">¥7,500</span>
+                    </div>
+                    <div class="title">フォクシーニューヨーク ウォッシャブルニット 黒 40</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 46cm）</span>
+                      <span class="tag tag-cat">ニット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：毛玉</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Leilian" href="https://jp.mercari.com/item/m66971318783" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m66971318783_1.jpg?1796522370" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Leilian</span>
+                      <span class="price">¥8,900</span>
+                    </div>
+                    <div class="title">美品＊レリアン 大きいサイズ13号 ウールクルーネックニット ターコイズ 洗える</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 52cm）</span>
+                      <span class="tag tag-cat">トップス</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Leilian" href="https://jp.mercari.com/item/m30123402371" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m30123402371_1.jpg?1793010361" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Leilian</span>
+                      <span class="price">¥799</span>
+                    </div>
+                    <div class="title">レリアン　バイカラー ニット 長袖 ホワイト ブラック　サイズ9号</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 41cm）</span>
+                      <span class="tag tag-cat">ニット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Leilian" href="https://jp.mercari.com/item/m88295069611" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m88295069611_1.jpg?1796462265" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Leilian</span>
+                      <span class="price">¥5,999</span>
+                    </div>
+                    <div class="title">新品　LiLi Renaチェック柄 ダブルボタン ロングコート　チェスターコート</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 57cm）</span>
+                      <span class="tag tag-cat">コート</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Leilian" href="https://jp.mercari.com/item/m86303409585" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m86303409585_1.jpg?1791346568" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Leilian</span>
+                      <span class="price">¥3,099</span>
+                    </div>
+                    <div class="title">レリアン Leilian　長袖ニット　WOOL　花柄　レオパード　昭和レトロ　M</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 47cm）</span>
+                      <span class="tag tag-cat">ニット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Leilian" href="https://jp.mercari.com/item/m97282627905" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m97282627905_1.jpg?1794813338" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Leilian</span>
+                      <span class="price">¥3,370</span>
+                    </div>
+                    <div class="title">Leilian レリアン 長袖ブラウス LLサイズ　取り外し可能肩パッド付き</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 52cm）</span>
+                      <span class="tag tag-cat">ブラウス</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Leilian" href="https://jp.mercari.com/item/m51835208839" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m51835208839_1.jpg?1783464890" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Leilian</span>
+                      <span class="price">¥1,930</span>
+                    </div>
+                    <div class="title"># レリアン Lailian チェック柄 シャツ ウール混 上品 11号</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#d97706">LL / 13号 / 42+（身幅 59cm）</span>
+                      <span class="tag tag-cat">シャツ</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                </div>
+
+  <h2 class="l-sec">✅ 符合要求（L / 11号 / 40欧码 / 身幅 ≥ 50cm）</h2>
+  <div class="grid">
+                <a class="card" data-brand="Jean Paul Gaultier" href="https://jp.mercari.com/item/m63113752318" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m63113752318_1.jpg?1796920043" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Jean Paul Gaultier</span>
+                      <span class="price">¥26,800</span>
+                    </div>
+                    <div class="title">Jean Paul GAULTIER パワーネット グラデーション 長袖 40</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">カットソー</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Mila Schön" href="https://jp.mercari.com/item/m41948590751" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m41948590751_1.jpg?1796887208" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Mila Schön</span>
+                      <span class="price">¥2,900</span>
+                    </div>
+                    <div class="title">mila schön ミラ ショーン 肩あて　ダウン　M〜L</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">ダウン</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Mila Schön" href="https://jp.mercari.com/item/m52774873116" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m52774873116_1.jpg?1768480470" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Mila Schön</span>
+                      <span class="price">¥4,000</span>
+                    </div>
+                    <div class="title">mila schön セーター　 Lサイズ</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">セーター</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Mila Schön" href="https://jp.mercari.com/item/m75485522274" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m75485522274_1.jpg?1793979433" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Mila Schön</span>
+                      <span class="price">¥1,000</span>
+                    </div>
+                    <div class="title">mila schön ヘリンボーン ベスト ブラウン L</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">ベスト</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Mila Schön" href="https://jp.mercari.com/item/m53729367262" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m53729367262_1.jpg?1796809468" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Mila Schön</span>
+                      <span class="price">¥5,900</span>
+                    </div>
+                    <div class="title">mila schon 花柄刺繍カーディガン 長袖</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">ニット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Mila Schön" href="https://jp.mercari.com/item/m23640779328" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m23640779328_1.jpg?1795045000" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Mila Schön</span>
+                      <span class="price">¥6,900</span>
+                    </div>
+                    <div class="title">超メルカリ市セール！未使用 mila schon ミラショーン 　刺繍入りコート</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40（身幅 48cm）</span>
+                      <span class="tag tag-cat">コート</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Pierre Cardin" href="https://jp.mercari.com/item/m64261390004" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m64261390004_1.jpg?1796198838" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Pierre Cardin</span>
+                      <span class="price">¥2,800</span>
+                    </div>
+                    <div class="title">ピエールカルダン　カラーブロッキングナロースカート ブラックL</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">スカート</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Fendi" href="https://jp.mercari.com/item/m88338445535" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m88338445535_1.jpg?1796826343" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Fendi</span>
+                      <span class="price">¥45,800</span>
+                    </div>
+                    <div class="title">FENDI ニット セーター ブラック</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">ニット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Loro Piana" href="https://jp.mercari.com/item/m69727808066" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m69727808066_1.jpg?1796803190" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Loro Piana</span>
+                      <span class="price">¥12,700</span>
+                    </div>
+                    <div class="title">Loro Piana CASHMERE&amp;SILKテーラードジャケット チェック柄</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40（身幅 53.5cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：シミ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Max Mara" href="https://jp.mercari.com/item/m28520373241" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m28520373241_1.jpg?1796928159" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Max Mara</span>
+                      <span class="price">¥35,000</span>
+                    </div>
+                    <div class="title">【極美品】銀タグ Max Mara アンゴラ混ヴァージンウールロングコート40黒</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40（身幅 43cm）</span>
+                      <span class="tag tag-cat">コート</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Giorgio Armani" href="https://jp.mercari.com/item/m93382416168" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m93382416168_1.jpg?1796226864" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Giorgio Armani</span>
+                      <span class="price">¥18,000</span>
+                    </div>
+                    <div class="title">GIORGIO ARMANI archive アルマーニ ブルゾン ジャケット</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40（身幅 50cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Giorgio Armani" href="https://jp.mercari.com/item/m76419331057" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m76419331057_1.jpg?1793014034" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Giorgio Armani</span>
+                      <span class="price">¥19,800</span>
+                    </div>
+                    <div class="title">パンツ　40 GIORGIO ARMANI ベージュ</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">パンツ</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Courrèges" href="https://jp.mercari.com/item/m75868453611" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m75868453611_1.jpg?1796911329" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Courrèges</span>
+                      <span class="price">¥8,900</span>
+                    </div>
+                    <div class="title">クレージュ薄手の長袖運動用やルームウエアなど使いやすいデザイン</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">ワンピース</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Courrèges" href="https://jp.mercari.com/item/m27513323254" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m27513323254_1.jpg?1796558337" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Courrèges</span>
+                      <span class="price">¥1,800</span>
+                    </div>
+                    <div class="title">新品タグ付　クレージュ　黒　プレート付き　ウール100 カットソー</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">カットソー</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Courrèges" href="https://jp.mercari.com/item/m60772603799" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m60772603799_1.jpg?1796552422" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Courrèges</span>
+                      <span class="price">¥19,000</span>
+                    </div>
+                    <div class="title">クレージュcourreges</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40（身幅 38cm）</span>
+                      <span class="tag tag-cat">ニット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Courrèges" href="https://jp.mercari.com/item/m13813914584" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m13813914584_1.jpg?1796701744" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Courrèges</span>
+                      <span class="price">¥4,500</span>
+                    </div>
+                    <div class="title">ヴィンテージ⭐︎Courregesクレージュリブニット❣️クレージュ</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">ニット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Courrèges" href="https://jp.mercari.com/item/m76211239170" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m76211239170_1.jpg?1795617310" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Courrèges</span>
+                      <span class="price">¥1,600</span>
+                    </div>
+                    <div class="title">クレージュ デサント コラボ ジャケット ベロア ジップ ロゴ y2k 40</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40（身幅 50cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Jean-Louis Scherrer" href="https://jp.mercari.com/item/m95531977869" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m95531977869_1.jpg?1795596960" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Jean-Louis Scherrer</span>
+                      <span class="price">¥3,980</span>
+                    </div>
+                    <div class="title">未使用●プリマシェレル●ツイード ワンピース ノースリーブ フリンジ●Ｌ</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40（身幅 45cm）</span>
+                      <span class="tag tag-cat">ワンピース</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Jean-Louis Scherrer" href="https://jp.mercari.com/item/m22016645108" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m22016645108_1.jpg?1796788966" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Jean-Louis Scherrer</span>
+                      <span class="price">¥2,480</span>
+                    </div>
+                    <div class="title">JEAN-LOUIS SCHERRER ニット セーター L</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">ニット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Jean-Louis Scherrer" href="https://jp.mercari.com/item/m88818487889" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m88818487889_1.jpg?1796789170" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Jean-Louis Scherrer</span>
+                      <span class="price">¥2,480</span>
+                    </div>
+                    <div class="title">SCHERRER PARIS TOKYO ニット セーター L</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">ニット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Jean-Louis Scherrer" href="https://jp.mercari.com/item/m30701464007" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m30701464007_1.jpg?1796196052" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Jean-Louis Scherrer</span>
+                      <span class="price">¥1,000</span>
+                    </div>
+                    <div class="title">ヴィンテージ　SCHERRER　日本製　半袖シャツ　Lサイズ　新品★し9070</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">シャツ</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Pierre Balmain" href="https://jp.mercari.com/item/m18327432071" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m18327432071_1.jpg?1796748485" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Pierre Balmain</span>
+                      <span class="price">¥7,700</span>
+                    </div>
+                    <div class="title">BALMAIN バルマン スウェット サイズ40</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">スウェット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Pierre Balmain" href="https://jp.mercari.com/item/m74142104198" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m74142104198_1.jpg?1796910231" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Pierre Balmain</span>
+                      <span class="price">¥7,900</span>
+                    </div>
+                    <div class="title">PIERRE BALMAIN カシミヤ100% 花柄 ニット セーター グレー</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40（身幅 52cm）</span>
+                      <span class="tag tag-cat">ニット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：シミ、汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Christian Lacroix" href="https://jp.mercari.com/item/m71474930618" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m71474930618_1.jpg?1796900137" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Christian Lacroix</span>
+                      <span class="price">¥9,000</span>
+                    </div>
+                    <div class="title">Desigual クリスチャンラクロワ 花柄 ロングワンピース L タグ付き</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40（身幅 43cm）</span>
+                      <span class="tag tag-cat">ワンピース</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ、匂い</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Christian Lacroix" href="https://jp.mercari.com/item/m99178209889" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m99178209889_1.jpg?1796819421" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Christian Lacroix</span>
+                      <span class="price">¥4,200</span>
+                    </div>
+                    <div class="title">Desigual（デシグアル）× Christian Lacroix ワンピース</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">ワンピース</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Christian Lacroix" href="https://jp.mercari.com/item/m54851569152" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m54851569152_1.jpg?1792636867" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Christian Lacroix</span>
+                      <span class="price">¥7,000</span>
+                    </div>
+                    <div class="title">【極美品・最高級】Christian Lacroixベルベットフロックコート40</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Louis Féraud" href="https://jp.mercari.com/item/m21036201428" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m21036201428_1.jpg?1795864231" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Louis Féraud</span>
+                      <span class="price">¥1,900</span>
+                    </div>
+                    <div class="title">Louis Féraud（ルイ・フェロー）ダウンコート</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40（身幅 50cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Leonard Paris" href="https://jp.mercari.com/item/m59842095888" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m59842095888_1.jpg?1795921522" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Leonard Paris</span>
+                      <span class="price">¥7,099</span>
+                    </div>
+                    <div class="title">LEONARD SPORT　タートルネックニット　ウール　花柄　ネイビー　40</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">ニット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：シミ、汚れ、毛羽立ち、穴</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Givenchy" href="https://jp.mercari.com/item/m71041504462" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m71041504462_1.jpg?1791812994" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Givenchy</span>
+                      <span class="price">¥15,000</span>
+                    </div>
+                    <div class="title">GIVENCHY ジバンシィ ロゴ パーカー ブラック</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40（身幅 52cm）</span>
+                      <span class="tag tag-cat">パーカー</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Nina Ricci" href="https://jp.mercari.com/item/m67429325981" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m67429325981_1.jpg?1789300649" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Nina Ricci</span>
+                      <span class="price">¥4,180</span>
+                    </div>
+                    <div class="title">【美品希少】NINA RICCI ニナリッチ　セットアップ　スカート シルク混L</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40（身幅 48cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Aquascutum" href="https://jp.mercari.com/item/m55881157752" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m55881157752_1.jpg?1796877601" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Aquascutum</span>
+                      <span class="price">¥4,280</span>
+                    </div>
+                    <div class="title">アクアスキュータム クルーネック ニット 赤 チェック ウール100% 9号 M</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40（身幅 48cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：シミ、汚れ、穴、ほつれ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Céline" href="https://jp.mercari.com/item/m58287775864" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m58287775864_1.jpg?1795011937" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Céline</span>
+                      <span class="price">¥80,000</span>
+                    </div>
+                    <div class="title">CELINE パーカー ブラック Lサイズ</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">パーカー</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ、破れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Guy Laroche" href="https://jp.mercari.com/item/m98789452827" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m98789452827_1.jpg?1795315757" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Guy Laroche</span>
+                      <span class="price">¥980</span>
+                    </div>
+                    <div class="title">Guy Laroche Paris ポロシャツ ブラック L</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">シャツ</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="JUN ASHIDA" href="https://jp.mercari.com/item/m36902763966" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m36902763966_1.jpg?1792567282" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">JUN ASHIDA</span>
+                      <span class="price">¥3,800</span>
+                    </div>
+                    <div class="title">jun ashida ファー付きロングコート グリーン</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40（身幅 45cm）</span>
+                      <span class="tag tag-cat">コート</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="JUN ASHIDA" href="https://jp.mercari.com/item/m54701856532" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m54701856532_1.jpg?1794277745" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">JUN ASHIDA</span>
+                      <span class="price">¥2,880</span>
+                    </div>
+                    <div class="title">美品 jun ashida テーラードジャケット シルク混 羊毛 総柄 657</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40（身幅 43cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="JUN ASHIDA" href="https://jp.mercari.com/item/m30851267967" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m30851267967_1.jpg?1794724742" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">JUN ASHIDA</span>
+                      <span class="price">¥2,787</span>
+                    </div>
+                    <div class="title">jun ashida ジュンアシダ ノーカラージャケット ウール</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40（身幅 48cm）</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="FOXEY" href="https://jp.mercari.com/item/m36578307383" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m36578307383_1.jpg?1796877755" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">FOXEY</span>
+                      <span class="price">¥10,000</span>
+                    </div>
+                    <div class="title">DAISY LIN for FOXEY ボレロ カーディガン 40</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">カーディガン</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="FOXEY" href="https://jp.mercari.com/item/m31073018802" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m31073018802_1.jpg?1796728953" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">FOXEY</span>
+                      <span class="price">¥1,900</span>
+                    </div>
+                    <div class="title">FOXEY カシミアシルク　五分袖　ニット　40</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40（身幅 40cm）</span>
+                      <span class="tag tag-cat">ニット</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：シミ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="FOXEY" href="https://jp.mercari.com/item/m58304152540" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m58304152540_1.jpg?1796909520" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">FOXEY</span>
+                      <span class="price">¥16,800</span>
+                    </div>
+                    <div class="title">【未使用】　FOXEY グレー キュロット パンツ　40 ロゴプレート付き</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">パンツ</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="FOXEY" href="https://jp.mercari.com/item/m79515689094" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m79515689094_1.jpg?1796898354" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">FOXEY</span>
+                      <span class="price">¥2,200</span>
+                    </div>
+                    <div class="title">FOXEY ワンピース グレー 40</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">ワンピース</span>
+                    </div>
+                    <div class="flaw flaw-warn">瑕疵：汚れ</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Leilian" href="https://jp.mercari.com/item/m26574971696" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m26574971696_1.jpg?1796908955" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Leilian</span>
+                      <span class="price">¥1,200</span>
+                    </div>
+                    <div class="title">Lelian レリアン長袖 チュニック ライトグレー</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40（身幅 40cm）</span>
+                      <span class="tag tag-cat">チュニック</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                
+
+                <a class="card" data-brand="Leilian" href="https://jp.mercari.com/item/m11997186205" target="_blank" rel="noopener">
+                  <div class="thumb"><span class="badge-new">NEW</span><img src="https://static.mercdn.net/thumb/item/webp/m11997186205_1.jpg?1790478960" alt="" loading="lazy"></div>
+                  <div class="meta">
+                    <div class="top-row">
+                      <span class="brand">Leilian</span>
+                      <span class="price">¥6,300</span>
+                    </div>
+                    <div class="title">美品Leilianジャケット ロングスカート　ブラック　セットアップ11号　L</div>
+                    <div class="tags">
+                      <span class="tag" style="background:#2563eb">L / 11号 / 40 相当</span>
+                      <span class="tag tag-cat">ジャケット</span>
+                    </div>
+                    <div class="flaw flaw-ok">瑕疵：未见明显瑕疵词</div>
+                  </div>
+                </a>
+                </div>
+
+<script>
+function filterBrand(b) {
+  document.querySelectorAll('.card').forEach(el => {
+    el.style.display = (b === 'ALL' || el.dataset.brand === b) ? 'flex' : 'none';
+  });
+}
+</script>
+</body>
+</html>
