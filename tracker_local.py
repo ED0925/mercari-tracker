@@ -1,6 +1,5 @@
 import asyncio
 import html
-import os
 import random
 import re
 import sqlite3
@@ -159,7 +158,7 @@ def _extract_attr(obj: object, names: List[str], default=None):
     return default
 
 
-async def _fetch_recent_async(brand: str, keyword: str, limit: int = 12) -> List[CandidateItem]:
+async def _fetch_recent_async(brand: str, keyword: str, limit: int = 25) -> List[CandidateItem]:
     api = Mercapi()
     sort_val = getattr(getattr(api, "Sort", None), "CREATED_TIME", "created_time")
     status_val = getattr(getattr(api, "Status", None), "ON_SALE", "on_sale")
@@ -222,7 +221,7 @@ async def _fetch_recent_async(brand: str, keyword: str, limit: int = 12) -> List
     return parsed
 
 
-def fetch_recent_items_for_keyword(brand: str, keyword: str, limit: int = 12) -> List[CandidateItem]:
+def fetch_recent_items_for_keyword(brand: str, keyword: str, limit: int = 25) -> List[CandidateItem]:
     return asyncio.run(_fetch_recent_async(brand=brand, keyword=keyword, limit=limit))
 
 
@@ -326,7 +325,6 @@ def evaluate_item_local_rules(item: CandidateItem) -> BuyerEvaluation:
 # 5. 生成分享型网页看板 index.html（带品牌筛选 + NEW 标记）
 # ==========================================
 def render_html_from_db(conn: sqlite3.Connection, output_path: str = "index.html") -> None:
-    # 清理超过 10 天的旧展示记录，保持页面轻快
     cutoff = (datetime.utcnow() - timedelta(days=10)).isoformat()
     conn.execute("DELETE FROM matched_items WHERE found_at < ?", (cutoff,))
     conn.commit()
@@ -344,8 +342,6 @@ def render_html_from_db(conn: sqlite3.Connection, output_path: str = "index.html
     l_rows = [r for r in rows if r[4] != "LL_OR_ABOVE"]
     all_brands = sorted({r[1] for r in rows})
     recent_threshold = (datetime.utcnow() - timedelta(hours=3, minutes=30)).isoformat()
-
-    # 用东京时间（JST = UTC+9）显示更新时间，符合日拍习惯
     jst_now = (datetime.utcnow() + timedelta(hours=9)).strftime("%Y-%m-%d %H:%M JST")
 
     def build_cards(items_rows: list, badge_color: str) -> str:
@@ -458,26 +454,41 @@ function filterBrand(b) {{
 
 
 # ==========================================
-# 6. 单轮运行入口
+# 6. 单轮运行入口（单词上限 25，单品牌上限 50）
 # ==========================================
-def run_once(db_path: str = "mercari_local_seen.db", html_path: str = "index.html") -> None:
+def run_once(
+    db_path: str = "mercari_local_seen.db",
+    html_path: str = "index.html",
+    limit_per_kw: int = 25,
+    max_new_per_brand: int = 50,
+) -> None:
     conn = init_db(db_path)
     total_brands = len(BRANDS)
     new_matches = 0
 
     for idx, (brand, keywords) in enumerate(BRANDS.items(), start=1):
         log(f"[{idx}/{total_brands}] 正在扫描: {brand}")
+        brand_new_processed = 0
+
         for kw in keywords:
+            if brand_new_processed >= max_new_per_brand:
+                log(f"  [{brand}] 本轮已处理 {brand_new_processed} 条新品，跳过剩余关键词")
+                break
+
             try:
-                items = fetch_recent_items_for_keyword(brand=brand, keyword=kw, limit=12)
+                items = fetch_recent_items_for_keyword(brand=brand, keyword=kw, limit=limit_per_kw)
             except Exception as exc:
                 log(f"  [{brand} | {kw}] 抓取失败: {exc}")
                 continue
 
             for item in items:
+                if brand_new_processed >= max_new_per_brand:
+                    break
                 if is_seen(conn, item.item_id):
                     continue
+
                 mark_seen(conn, item.item_id, brand, item.title, item.price_jpy)
+                brand_new_processed += 1
 
                 ev = evaluate_item_local_rules(item)
                 if ev.keep:
