@@ -2,7 +2,7 @@ name: Mercari 3-Hour Tracker
 
 on:
   schedule:
-    - cron: '0 */3 * * *'
+    - cron: '0 */1 * * *'
   workflow_dispatch:  # 支持在网页上随时点按钮手动运行一次
 
 permissions:
