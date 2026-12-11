@@ -1,9 +1,13 @@
-name: Mercari 3-Hour Tracker
+name: Mercari 1-Hour Tracker
 
 on:
   schedule:
-    - cron: '0 */1 * * *'
-  workflow_dispatch:  # 支持在网页上随时点按钮手动运行一次
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: mercari-tracker-main
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -18,7 +22,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
       - name: Install dependencies
         run: pip install mercapi pydantic
@@ -32,4 +36,13 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add index.html mercari_local_seen.db
           git diff --staged --quiet || git commit -m "chore: update mercari board"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            git reset --soft HEAD~1 2>/dev/null || true
+            git pull --no-rebase origin main
+            git add index.html mercari_local_seen.db
+            git diff --staged --quiet || git commit -m "chore: update mercari board"
+            sleep 3
+          done
           git push
